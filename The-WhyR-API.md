@@ -30,6 +30,16 @@ The function `getWhy3SafeName` mangles LLVM names, such that they will be valid 
 
 `LogicExpression`s are converted into Why3 via the `toWhy3` method. It receives a `Why3Data` object, which holds all the relevant information the `LogicExpression` needs to convert to Why3. `LogicType` also has this method; it returns a Why3 type name. This method also receives a `TypeInfo`, which it will add to if it requires a certain type to be present in the theory.
 
+## Why3 Execution
+
+WhyR includes a utility function, `execWhy3`, that executes Why3 on a generated Why3 file. It returns a string that can be passed into the constructor of `Why3Output`. From there, the output of the Why3 execution is parsed.
+
+`error` will be true if there was a syntax error (and `message` will contain the message, in that case). `goals` is a list of all the goals, which are `Why3Goal`s. `Why3Goal`s have a `theory`, `goal`, and `status`.
+
+## RTE Assertion Generation
+
+`addRTE` adds runtime error assertions to an existing module. It finds instructions like add, sdiv, or shl, and adds assertions to them in order to prevent the execution of undefined behavior. Call `addRTE` to add RTE assertions.
+
 ## Extending WhyR
 
 You can add new kinds of annotation to WhyR. Just extend `LogicExpression` and/or `LogicType`!
