@@ -4,9 +4,61 @@ This page details the public interface that WhyR generates in its Why3 output.
 
 ## LLVM Integers
 
+The model used in for LLVM integers in WhyR is interchangeable. However, the theories used for the model must have the following public interface, split up into the following theories:
+
+* I<strong>T</strong>
+ * type i<strong>t</strong>
+ * constant size : int
+ * constant max_int : int
+ * constant two_power_size : int
+ * constant undef : i<strong>t</strong>
+ * function to_uint i<strong>t</strong> :int
+ * function to_int i<strong>t</strong> :int
+ * function of_int int :i<strong>t</strong>
+ * function add i<strong>t</strong> i<strong>t</strong> :i<strong>t</strong>
+   * Same for sub, mul, sdiv, srem, udiv, urem; as corresponding to LLVM instructions
+ * predicate ule i<strong>t</strong> i<strong>t</strong>
+   * Same for sle, ugt, etc.; as corresponding to LLVM icmp instructions
+ * function bw_and i<strong>t</strong> i<strong>t</strong> :i<strong>t</strong>
+   * same for bw_or and bw_xor
+ * function bw_not i<strong>t</strong> :i<strong>t</strong>
+ * function lsl i<strong>t</strong> int :i<strong>t</strong>
+ * Same for lsr and asr
+
 ## LLVM Floats
 
+The model used in for LLVM floatsin WhyR is interchangeable. However, the theories used for the model must have the following public interface, split up into the following theories:
+
+* Float
+ * type float
+ * constant size : int
+ * constant min : real
+ * constant max : real
+ * constant max_representable_integer : int
+ * function to_real Rounding.mode float :real
+ * function of_real Rounding.mode real :float
+ * predicate is_finite float
+ * predicate is_infinite float
+ * predicate is_NaN float
+ * function fadd Rounding.mode float float :float
+   * Same for fsub, fmul, fdiv, frem; as corresponding to LLVM instructions
+ * predicate oeq float float
+   * Same for ogt, ord, ugt, etc.; as corresponding to LLVM fcmp instructions
+
+For LLVM's double type, replace `Float` with `Double` and `float` with `double`.
+
 ## LLVM Arrays
+
+The theories used for the model for LLVM arrays must have the following public interface, split up into the following theories:
+
+* Array<strong>T</strong>_<strong>n</strong>
+ * type a<strong>t</strong>_<strong>n</strong>
+ * constant elem_num : int
+ * constant size : int
+ * constant elem_size : int
+ * function ([]) a<strong>t</strong>_<strong>n</strong> int :<strong>t</strong>
+ * function ([=]) a<strong>t</strong>_<strong>n</strong> int <strong>t</strong> :a<strong>t</strong>_<strong>n</strong>
+
 
 ## LLVM Pointers and the Memory Model
 
