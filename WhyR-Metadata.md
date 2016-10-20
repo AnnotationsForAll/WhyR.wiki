@@ -1,6 +1,7 @@
 WhyR takes in an LLVM program enhanced with WhyR annotations. These annotations are stored in the form of LLVM metadata nodes. [This page](http://llvm.org/docs/LangRef.html) contains the format of IR files used by LLVM.
 
 Function definitions and instructions can be annotated with named metadata nodes. WhyR generates annotations for functions with metadata nodes named `whyr.requires` and `whyr.ensures`, and instructions pay attention to `whyr.assert` and `whyr.assume`. The contents of these nodes represent a clause in WhyR annotation format. The format accepts either LLVM constants or metadata subnodes, which are parsed in an s-expression like format.
+
 For example, a function can have an ensures clause of the following s-expression:
 
 ```
@@ -15,6 +16,8 @@ define i32 @function() !whyr.ensures !{!{!"eq", !{!"result"}, !{!"add", i32 2, i
     ret i32 %a
 }
 ```
+
+See `src/parser.cpp` for a list of s-expressions the WhyR parser currently can accept.
 
 ## Format Notes
 
@@ -44,5 +47,3 @@ define void @function() {
     ret void, !whyr.assert !{!{!"eq", !{!"var", !"a"}, i32 4}}
 }
 ```
-
-See `src/parser.cpp` for a list of s-expressions the WhyR parser currently can accept.
