@@ -59,7 +59,6 @@ The theories used for the model for LLVM arrays must have the following public i
  * function ([]) a<strong>t</strong>_<strong>n</strong> int :<strong>t</strong>
  * function ([=]) a<strong>t</strong>_<strong>n</strong> int <strong>t</strong> :a<strong>t</strong>_<strong>n</strong>
 
-
 ## LLVM Pointers and the Memory Model
 
 The memory model used in WhyR is interchangeable. However, the theories used for the model must have the following public interface, split up into the following theories:
@@ -86,3 +85,13 @@ The memory model used in WhyR is interchangeable. However, the theories used for
  * function alloc state int :(state, <strong>*</strong>p)
 
 ## Functions
+
+All functions must have the following public interface:
+
+* constant entry_state : state
+* constant exit_state : state
+* constant ret_val : *result*
+ * The tpye is the function's return type. Only include if the function returns something.
+* predicate execute
+* predicate function_requires
+* predicate function_ensures
