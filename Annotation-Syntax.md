@@ -12,7 +12,7 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | a mod b | !{!"mod", a, b} | mod can only be used on logical ints |
 | a rem b | !{!"rem", a, b} | rem can only be used on logical ints |
 | %a | !{!"var", !"a"} or !{!"arg", !"a"} | use "arg" if the variable is a function argument |
-| @a | <type of @a> @a | This returns the pointer to @a, not @a itself |
+| @a | **type of @a** @a | This returns the pointer to @a, not @a itself |
 | $a | !{!"local", !"a"} | This is a logic-local variable. Created by quantifiers and let statements. |
 | a ? b : c | !{!"ifte", a, b, c} | "a" must be logic boolean. "b" and "c" must be the same type. |
 | a == b | !{!"eq", a, b} | Types of arguments must agree. Returns logic boolean. |
@@ -48,8 +48,8 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | {a, b, c...} | !{!"array", !{!"typeof", a}, a, b, c...} | "a", "b", "c"... have to be of the same LLVM type |
 | (i32[]){} | [ 0 x i32 ] [] ||
 | (i32[0]){} | [ 0 x i32 ] [] ||
-| a[i] | !{!"get", a, i} | If "a" is an LLVM array, "i" has to be a logic int |
-| a[i = v] | !{!"set", a, i, v} | This is the syntax for functional update. "a" must be an LLVM array. "i" must be a logical int. "v" must be of "a"'s element type. |
+| a[i] | !{!"get", a, i} | If "a" is an LLVM array, "i" has to be a logic int. If "a" is a struct, "i" also has to be constant. |
+| a[i = v] | !{!"set", a, i, v} | This is the syntax for functional update. "a" must be an LLVM array or struct. "i" must be a logical int. "v" must be of "a"'s element type. If "a" is a struct, "i" also has to be constant. |
 | (i32)a | !{!"ptr.to.int", !{!"typeof", i32 0}, a} | "a" must be a pointer. |
 | (i32*)a | !{!"int.to.ptr", !{!"typeof", i32* null}, a} | "a" must be an LLVM int. |
 | (i32*)a | !{!"ptr.to.ptr", !{!"typeof", i32* null}, a} | "a" must be a pointer. |
@@ -61,3 +61,9 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | blockaddress(@func, %label) | i8* blockaddress(@func, %label) | Returns the block address of a function's labelled block. This version cannot handle forward declarations. |
 | blockaddress(@func, %label) | !{!"blockaddress", !"func", !"label"} | Returns the block address of a function's labelled block. This version handles forward declarations. |
 | result | !{!"result"} | The result of the function. Returns an LLVM type. |
+| (struct name) struct {a, b, c...} | %name {a, b, c...} | "name" has to be the name of a named struct. |
+| (struct name) struct {a, b, c...} | !{!"struct", !{!"typeof", %name zeroinitializer}, a, b, c...} | "name" has to be the name of a named struct. |
+| (struct {t1, t2, t3...}) struct {a, b, c...} | {t1, t2, t3...} {a, b, c...} | Returns a literal struct with the given members. |
+| (struct {t1, t2, t3...}) struct {a, b, c...} | !{!"struct", !{!"typeof", {t1, t2, t3...} zeroinitializer}, a, b, c...} | Returns a literal struct with the given members. |
+| (struct <{t1, t2, t3...}>) struct {a, b, c...} | <{t1, t2, t3...}> <{a, b, c...}> | Returns a literal **packed** struct with the given members. |
+| (struct <{t1, t2, t3...}>) struct {a, b, c...} | !{!"struct", !{!"typeof", <{t1, t2, t3...}> zeroinitializer}, a, b, c...} | Returns a literal **packed** struct with the given members. |
