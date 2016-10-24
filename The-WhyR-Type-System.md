@@ -70,6 +70,17 @@ double 12.3
 (i32[0]){}
 </pre>
  * This type's class is LogicTypeLLVM, and is defined in src/type_llvm.cpp .
+* LLVM structs
+ * This represents a structure type.
+ * This corresponds to a theory called "Type_**name**" if the struct is named, and "Struct_**types**", where **types** is the list of member types, otherwise. WhyR generates this theory.
+ * In WAR, this is of type "struct name" or "struct {a, b, c...}". Packed struct literals look like "struct <{a, b, c...}>".
+ * Constants are encoded with LLVM constants directly in metadata, like so: <pre>
+{i32,i16,i8} {i32 1, i16 2, i8 3}
+</pre>
+ * In WAR, constants are made via curly bracket notation: <pre>
+(struct {i32,i16,i8}) struct {(i32)1, (i16)2, (i8)3}
+</pre>
+ * This type's class is LogicTypeLLVM, and is defined in src/type_llvm.cpp .
 * Type constants
  * This represents another type. This doesn't directly correspond to anything in Why3 or WAR, but exists in the metadata.
  * Type constants can be generated with the sexpr "typeof": <pre>
