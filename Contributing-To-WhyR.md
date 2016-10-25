@@ -41,6 +41,18 @@ The WhyR repo has the following structure:
 * `configure` - This is a script the makefile calls to build WhyR based on your OS.
 * `*.launch` - The launch configuration for WhyR.
 
+## Running WhyR
+
+Importing WhyR should have added some run configuration to your Eclipse instance.
+
+To do a test-run of WhyR with user-supplied arguments, run the launch configuration `WhyR (Windows)` or `WhyR (Linux)`. If you want to run the release, use `WhyR Release (Windows)` or `WhyR Release (Linux)`. To run the unit tests, use `WhyR Tests (Windows)` or `WhyR Tests (Linux)`
+
+## Build Configurations
+
+WhyR has three Eclipse build configurations: `Debug`, `Release`, and `Testing`. Switch to one of these by right-clicking on the project, and going to `Build Configurations -> Set Active`.
+
+If you are working on the unit tests, switching to the `Testing` configuration will make the C++ indexing more accurate. The same applies to the `Debug` configuration when you're working on WhyR proper.
+
 ## Committing Changes
 
 In Eclipse, committing changes is as easy as right-clicking on your project, and going to `Team -> Commit...`. Make sure you have a commit message, and that you have provided your login details for GitHub.
