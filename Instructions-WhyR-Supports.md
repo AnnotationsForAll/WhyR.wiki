@@ -59,7 +59,7 @@ Here is a table of LLVM instructions WhyR can correctly model.
 | `sitofp` | :white_check_mark: |  |
 | `ptrtoint` |:white_check_mark:  |  |
 | `inttoptr` | :white_check_mark: |  |
-| `bitcast` | :white_check_mark: |  |
+| `bitcast` | :asterisk: | Only supports pointer-to-pointer casts. |
 | `addrspacecast` | :no_entry_sign: |  |
 | `icmp` | :white_check_mark: |  |
 | `fcmp` | :white_check_mark: |  |
