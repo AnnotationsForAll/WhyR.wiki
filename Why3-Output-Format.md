@@ -23,7 +23,7 @@ The model used in for LLVM integers in WhyR is interchangeable. However, the the
    * same for bw_or and bw_xor
  * function bw_not i<strong>t</strong> :i<strong>t</strong>
  * function lsl i<strong>t</strong> int :i<strong>t</strong>
-  * Same for lsr and asr
+   * Same for lsr and asr
 
 ## LLVM Floats
 
