@@ -67,5 +67,5 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | (struct {t1, t2, t3...}) struct {a, b, c...} | !{!"struct", !{!"typeof", {t1, t2, t3...} zeroinitializer}, a, b, c...} | Returns a literal struct with the given members. |
 | (struct <{t1, t2, t3...}>) struct {a, b, c...} | <{t1, t2, t3...}> <{a, b, c...}> | Returns a literal **packed** struct with the given members. |
 | (struct <{t1, t2, t3...}>) struct {a, b, c...} | !{!"struct", !{!"typeof", <{t1, t2, t3...}> zeroinitializer}, a, b, c...} | Returns a literal **packed** struct with the given members. |
-| (vector) {a, b, c...} | <n x t> <a, b, c...> | Creates a "n"-sized vector of type "t". |
+| (vector) {a, b, c...} | &lt;n x t&gt; &lt;a, b, c...&gt; | Creates a "n"-sized vector of type "t". |
 | (vector) {a, b, c...} | !{!"vector", a, b, c...} | Creates a "n"-sized vector of type "t". |
