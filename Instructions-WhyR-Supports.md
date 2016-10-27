@@ -36,9 +36,9 @@ Here is a table of LLVM instructions WhyR can correctly model.
 | `and` | :white_check_mark: |  |
 | `or` | :white_check_mark: |  |
 | `xor` | :white_check_mark: |  |
-| `extractelement` | :no_entry_sign: |  |
-| `insertelement` | :no_entry_sign: |  |
-| `shufflevector` | :no_entry_sign: |  |
+| `extractelement` | :white_check_mark: |  |
+| `insertelement` | :white_check_mark: |  |
+| `shufflevector` | :white_check_mark: |  |
 | `extractvalue` | :white_check_mark: |  |
 | `insertvalue` | :white_check_mark: |  |
 | `alloca` | :white_check_mark: |  |
