@@ -4,11 +4,11 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 
 | *WAR* | *Metadata* | *Notes* |
 |---|---|---|
-| a + b | !{!"add", a, b} | Takes either logical ints, LLVM ints, reals, or LLVM floats. Arguments' types much match. Returns the type of the arguments. |
+| a + b | !{!"add", a, b} | Takes either logical ints, LLVM ints, reals, LLVM floats, or vectors of LLVM ints or floats. Arguments' types much match. Returns the type of the arguments. |
 | a - b | !{!"sub", a, b} | see "add". |
 | a * b | !{!"mul", a, b} | see "add". |
 | a / b | !{!"div", a, b} | div can only be used on logical ints. |
-| a sdiv b | !{!"sdiv", a, b} | sdiv and udiv can only be used on LLVM ints |
+| a sdiv b | !{!"sdiv", a, b} | sdiv and udiv can only be used on LLVM ints or LLVM int vectors. |
 | a mod b | !{!"mod", a, b} | mod can only be used on logical ints |
 | a rem b | !{!"rem", a, b} | rem can only be used on logical ints |
 | %a | !{!"var", !"a"} or !{!"arg", !"a"} | use "arg" if the variable is a function argument |
@@ -23,10 +23,10 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | (bool) a | !{!"bool", a} | "a" must be of type i1 |
 | forall int $x, ...; a | !{!"forall", !{!{!"x", !{!"typeof", !{!"int", !"0"}}}, ...}, a} | "exists" works in the same way |
 | let int $x = 0, ...; a | !{!"let", !{!{!"x", !{!"typeof", !{!"int", !"0"}}, !{!"int", !"0"}}, ...}, a} ||
-| a & b | !{!"band", a, b} | can only be used on LLVM ints |
+| a & b | !{!"band", a, b} | can only be used on LLVM ints or LLVM int vectors. |
 | [[!a]] | !{!"not", a} | Argument must be logical boolean. Performs logical NOT. |
-| ~a | !{!"bnot", a} | can only be used on LLVM ints |
-| -a | !{!"neg", a} | Takes either logical ints, LLVM ints, reals, or LLVM floats. |
+| ~a | !{!"bnot", a} | can only be used on LLVM ints or LLVM int vectors. |
+| -a | !{!"neg", a} | Takes either logical ints, LLVM ints, reals, LLVM floats, or vectors of LLVM ints or floats. |
 | a && b | !{!"and", a, b} | Takes logical booleans and produces a logical boolean. |
 | a ==&gt; b | !{!"-&gt;", a, b} | see "and". |
 | a &lt;==&gt; b | !{!"&lt;-&gt;", a, b} | see "and". |
@@ -48,8 +48,8 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | {a, b, c...} | !{!"array", !{!"typeof", a}, a, b, c...} | "a", "b", "c"... have to be of the same LLVM type |
 | (i32[]){} | [ 0 x i32 ] [] ||
 | (i32[0]){} | [ 0 x i32 ] [] ||
-| a[i] | !{!"get", a, i} | If "a" is an LLVM array, "i" has to be a logic int. If "a" is a struct, "i" also has to be constant. |
-| a[i = v] | !{!"set", a, i, v} | This is the syntax for functional update. "a" must be an LLVM array or struct. "i" must be a logical int. "v" must be of "a"'s element type. If "a" is a struct, "i" also has to be constant. |
+| a[i] | !{!"get", a, i} | If "a" is an LLVM array or vector, "i" has to be a logic int. If "a" is a struct, "i" also has to be constant. |
+| a[i = v] | !{!"set", a, i, v} | This is the syntax for functional update. "a" must be an LLVM array, vector, or struct. "i" must be a logical int. "v" must be of "a"'s element type. If "a" is a struct, "i" also has to be constant. |
 | (i32)a | !{!"ptr.to.int", !{!"typeof", i32 0}, a} | "a" must be a pointer. |
 | (i32*)a | !{!"int.to.ptr", !{!"typeof", i32* null}, a} | "a" must be an LLVM int. |
 | (i32*)a | !{!"ptr.to.ptr", !{!"typeof", i32* null}, a} | "a" must be a pointer. |
@@ -67,3 +67,5 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | (struct {t1, t2, t3...}) struct {a, b, c...} | !{!"struct", !{!"typeof", {t1, t2, t3...} zeroinitializer}, a, b, c...} | Returns a literal struct with the given members. |
 | (struct <{t1, t2, t3...}>) struct {a, b, c...} | <{t1, t2, t3...}> <{a, b, c...}> | Returns a literal **packed** struct with the given members. |
 | (struct <{t1, t2, t3...}>) struct {a, b, c...} | !{!"struct", !{!"typeof", <{t1, t2, t3...}> zeroinitializer}, a, b, c...} | Returns a literal **packed** struct with the given members. |
+| (vector) {a, b, c...} | <n x t> <a, b, c...> | Creates a "n"-sized vector of type "t". |
+| (vector) {a, b, c...} | !{!"vector", a, b, c...} | Creates a "n"-sized vector of type "t". |
