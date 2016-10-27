@@ -94,7 +94,7 @@ double 12.3
  * This type's class is LogicTypeType, and is defined in src/type_type.cpp .
 * LLVM vectors
  * This represents a vector type. Vector types are like arrays, but you can do arithmetic on them via SIMD instructions. As such, vectors can only have integer, floating, or pointer elements.
- * This corresponds to the Why3 type "VectorT_N.at_n", where N is the size and T is the element type. WhyR generates this theory.
+ * This corresponds to the Why3 type "VectorT_N.vt_n", where N is the size and T is the element type. WhyR generates this theory.
  * In WAR, this is of type "vector t[n]".
  * Constants are encoded with LLVM constants directly in metadata, like so: <pre>
 &lt; 4 x i32 &gt; &lt; i32 1, i32 2, i32 3, i32 4 &gt;
