@@ -84,6 +84,27 @@ The memory model used in WhyR is interchangeable. However, the theories used for
 * Alloc 
  * function alloc state int :(state, <strong>*</strong>p)
 
+## LLVM Vectors
+
+The theories used for the model for LLVM vectors must have the following public interface, split up into the following theories:
+
+* Vector<strong>T</strong>_<strong>n</strong>
+ * type v<strong>t</strong>_<strong>n</strong>
+ * constant elem_num : int
+ * constant size : int
+ * constant elem_size : int
+ * function ([]) a<strong>t</strong>_<strong>n</strong> int :<strong>t</strong>
+ * function ([=]) a<strong>t</strong>_<strong>n</strong> int <strong>t</strong> :a<strong>t</strong>_<strong>n</strong>
+
+In addition, the theory `VectorT_n` has different interface depending on the vector's element type.
+* Integer
+ * add, sub, etc. like the version for LLVM floats, but vectors.
+ * lsl, lsr, etc. like the version for LLVM floats, but vectors.
+* Floating
+ * fadd, fsub, etc. like the version for LLVM floats, but vectors.
+* Pointer
+ * None (yet).
+
 ## Functions
 
 All functions must have the following public interface:
