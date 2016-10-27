@@ -8,7 +8,7 @@ WhyR is a tool to convert programs written in [LLVM IR](http://llvm.org/) into a
 
 * [Installing WhyR](https://github.com/AnnotationsForAll/WhyR/blob/master/INSTALL.md)
 * [Writing WhyR annotations](WhyR Metadata)
-* [List of WhyR constructs](Annotation Syntax)
+* [Semantics of WhyR annotations](Annotation Syntax)
 * [Contributing to the project](Contributing To WhyR)
 
 Take a look at the sidebar for more documentation on how to use WhyR.
