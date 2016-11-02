@@ -74,3 +74,6 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | a in b | !{!"subset", a, b} | "a" and "b" must be sets. Returns a boolean, true if "a" is a subset of  "b". |
 | a..b | !{!"range", a, b} | "a" and "b" must be logical integers. Returns a set with elements `>= a` and `< b`. |
 | a offset b | !{!"offset", a, b} | Does basic pointer arithmetic. "a" is a pointer (or set of pointers). "b" is a logic int (or set of logic ints). Returns "a" offset by "b" **bits**. |
+| old a | !{!"old", a} | Evaluates "a" in a state at the beginning of the function. Has no effect in requires clauses. |
+| fresh before a | !{!"fresh.before", a} | "a" must be a pointer. Returns whether or not "a" was allocated before the current state. |
+| fresh after a | !{!"fresh.after", a} | "a" must be a pointer. Returns whether or not "a" was allocated after the current state. |
