@@ -69,3 +69,8 @@ Here is a list of example operations in [WAR](The WhyR Annotation Language (WAR)
 | (struct <{t1, t2, t3...}>) struct {a, b, c...} | !{!"struct", !{!"typeof", <{t1, t2, t3...}> zeroinitializer}, a, b, c...} | Returns a literal **packed** struct with the given members. |
 | (vector) {a, b, c...} | &lt;n x t&gt; &lt;a, b, c...&gt; | Creates a "n"-sized vector of type "t". |
 | (vector) {a, b, c...} | !{!"vector", a, b, c...} | Creates a "n"-sized vector of type "t". |
+| (set) {a, b, c...} | !{!"set", !{!"typeof", a}, a, b, c...} | Creates a new set. All elements are of the same type. |
+| a in b | !{!"in", b, a} | "a" must be an element of set "b". Returns a boolean, true if the element is in the set. |
+| a in b | !{!"subset", a, b} | "a" and "b" must be sets. Returns a boolean, true if "a" is a subset of  "b". |
+| a..b | !{!"range", a, b} | "a" and "b" must be logical integers. Returns a set with elements `>= a` and `< b`. |
+| a offset b | !{!"offset", a, b} | Does basic pointer arithmetic. "a" is a pointer (or set of pointers). "b" is a logic int (or set of logic ints). Returns "a" offset by "b" **bits**. |
