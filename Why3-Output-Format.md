@@ -88,8 +88,8 @@ The memory model used in WhyR is interchangeable. However, the theories used for
 * MemorySet
  * type mem_set <strong>t</strong>
  * constant empty : mem_set <strong>t</strong>
- * function add pointer (mem_set <strong>t</strong>) :(mem_set <strong>t</strong>)
- * predicate mem pointer (mem_set <strong>t</strong>)
+ * function add <strong>t</strong>p (mem_set <strong>t</strong>) :(mem_set <strong>t</strong>)
+ * predicate mem <strong>t</strong>p (mem_set <strong>t</strong>)
  * function havoc state (mem_set <strong>t</strong>) :state
  * function offset_memset (mem_set <strong>t</strong>) (set int) :(mem_set <strong>t</strong>)
 
