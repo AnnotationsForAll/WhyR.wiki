@@ -47,3 +47,69 @@ define void @function() {
     ret void, !whyr.assert !{!{!"eq", !{!"var", !"a"}, i32 4}}
 }
 ```
+
+## Assigns
+
+Take a look at the following program:
+
+```
+@a = global i32 0
+@b = global i32 0
+
+define void @set_b(i32 %x) {
+    store i32 %x, i32* @b
+    ret void
+}
+
+define void @set_a_b(i32 %x) {
+    store i32 %x, i32* @a
+    call void(i32) @set_b(i32 %x)
+    ret void
+}
+```
+
+If you attempt to ensure that `(eq (load @a) %x)` after the call to `@set_a_b` like so:
+
+```
+@a = global i32 0
+@b = global i32 0
+
+define void @set_b(i32 %x) {
+    store i32 %x, i32* @b
+    ret void
+}
+
+define void @set_a_b(i32 %x) !whyr.ensures !{!{!"eq", !{!"load", i32* @a}, !{!"arg", !"x"}}} {
+    store i32 %x, i32* @a
+    call void(i32) @set_b(i32 %x)
+    ret void
+}
+```
+
+The goals generated will not prove. This is because, after the call to `@set_b`, `@a` could have been assigned to anything. Why is this so? Because of how WhyR works, it cannot see that `@set_b` only modifies `@b`, and assumes it could possibly modify any memory it wanted to.
+
+Assigns clauses allow you to specify the maximal possibly set of memory locations a function is able to change. They are made with the `!whyr.assigns` tag in the function contract. An assigns clause consists of a number of sets of memory locations. Here's an assigns clause that works for `@set_b`:
+
+```
+(set (typeof @b) @b)
+```
+
+Which means "a set of pointers, consisting of @b". This looks like this in WhyR metadata:
+
+```
+@a = global i32 0
+@b = global i32 0
+
+define void @set_b(i32 %x) !whyr.assigns !{!{!"set", !{!"typeof", i32* @b}, i32* @b}} {
+    store i32 %x, i32* @b
+    ret void
+}
+
+define void @set_a_b(i32 %x) !whyr.ensures !{!{!"eq", !{!"load", i32* @a}, !{!"arg", !"x"}}} {
+    store i32 %x, i32* @a
+    call void(i32) @set_b(i32 %x)
+    ret void
+}
+```
+
+The program should now prove.
