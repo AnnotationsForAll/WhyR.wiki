@@ -93,6 +93,22 @@ The memory model used in WhyR is interchangeable. However, the theories used for
  * function havoc state (mem_set <strong>t</strong>) :state
  * function offset_memset (mem_set <strong>t</strong>) (set int) :(mem_set <strong>t</strong>)
 
+### 'default' Memory Model
+
+This memory model is current the default model for WhyR.
+
+A `state` is a collection of blocks of memory, called `mem_space`s, each separate from one another. It is keyed by `base_id`s, which are integers.
+
+a `pointer 'a` has a `base` and an `offset`. Only pointers from the same base can be non-`separated`.
+
+`load`ing from a pointer calls `load_mem`, which knows what was last stored in it at the specified offset. A `store` will call `store_mem`, which will update the area, returning a new state.
+
+`alloc` lets you allocate new blocks of memory. It returns a pointer to offset 0 of a new block, and also the new state. Base IDs increment after a call to alloc, so two allocated blocks are never returned as the same.
+
+### 'dummy' Memory Model
+
+This memory model only declares the function required above; it defines nothing.
+
 ## LLVM Vectors
 
 The theories used for the model for LLVM vectors must have the following public interface, split up into the following theories:
