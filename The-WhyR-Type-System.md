@@ -28,6 +28,18 @@ This is the type "real" in WAR.
 </pre>
     * In WAR, constants are made with the keywords "true" or "false".
     * This type's class is LogicTypeBool, and is defined in src/type_bool.cpp .
+* Set
+    * This represents a potentially-infinite set of an arbitrary type.
+    * The corresponds to "Set.set" in Why3.
+    * Sets of pointers have a special theory: "MemorySet". WhyR generates this theory.
+    * This is the type "**T** set", where **T** is the set type.
+    * Constants are created in metadata like so: <pre>
+!{!"set", !{!"typeof", i32 0}, i32 1, i32 2, i32 3}
+</pre>
+    * Constants are created in WAR like so: <pre>
+(set) {1,2,3}
+</pre>
+    * This type's class is LogicTypeSet, and is defined in src/type_set.cpp .
 * LLVM integer
     * This represents a fixed-size bitvector representing an LLVM integer.
     * This corresponds to the Why3 type "In.in", where n is the size of the integer. WhyR generates this theory.
